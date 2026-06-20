@@ -1,0 +1,38 @@
+@font-face {
+    font-family: 'Aeonik';
+    src: url('aeonik-bold.woff2') format('woff2'),
+        url('aeonik-bold.woff') format('woff');
+    font-weight: bold;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Aeonik';
+    src: url('aeonik-bold.woff2') format('woff2'),
+        url('aeonik-bold.woff') format('woff');
+    font-weight: bold;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Aeonik';
+    src: url('aeonik-regular.woff2') format('woff2'),
+        url('aeonik-regular.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Aeonik';
+    src: url('aeonik-regular.woff2') format('woff2'),
+        url('aeonik-regular.woff') format('woff');
+    font-family: 'Aeonik';
+    src: url('aeonik-regular.woff2') format('woff2'),
+        url('aeonik-regular.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}

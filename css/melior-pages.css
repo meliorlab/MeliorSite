@@ -1,0 +1,1699 @@
+/* Melior extended pages – matches existing Webflow design tokens */
+
+@property --melior-trace-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.melior-framework-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-column-gap: 16px;
+  grid-row-gap: 16px;
+  width: 100%;
+  margin-top: 24px;
+}
+
+.melior-framework-card {
+  position: relative;
+  isolation: isolate;
+  background-color: #ffffff0a;
+  background-image: radial-gradient(circle farthest-side at 100% 100%, #39b54a0f, #ffffff03), linear-gradient(27deg, #0000000d, #ffffff0d);
+  border: 2px solid #fefff203;
+  border-radius: 0;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 100%;
+}
+
+/* Green gradient line that travels around each card border, one card at a
+   time, on a continuous 32s loop (4 cards x 8s each). */
+.melior-framework-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  padding: 2px;
+  background: conic-gradient(
+    from var(--melior-trace-angle),
+    transparent 0deg,
+    transparent 270deg,
+    rgba(57, 181, 74, 0) 300deg,
+    #39b54a 345deg,
+    #c6ff9e 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+  filter: drop-shadow(0 0 4px rgba(57, 181, 74, 0.7));
+  pointer-events: none;
+  opacity: 0;
+  animation: melior-border-trace 32s linear infinite;
+}
+
+.melior-framework-card:nth-child(1)::after { animation-delay: 0s; }
+.melior-framework-card:nth-child(2)::after { animation-delay: 8s; }
+.melior-framework-card:nth-child(3)::after { animation-delay: 16s; }
+.melior-framework-card:nth-child(4)::after { animation-delay: 24s; }
+
+@keyframes melior-border-trace {
+  0% {
+    opacity: 0;
+    --melior-trace-angle: 0deg;
+  }
+  1% {
+    opacity: 1;
+  }
+  24% {
+    opacity: 1;
+    --melior-trace-angle: 360deg;
+  }
+  25%,
+  100% {
+    opacity: 0;
+    --melior-trace-angle: 360deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .melior-framework-card::after {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+.melior-framework-card h4 {
+  margin: 0;
+  font-size: 24px;
+}
+
+.melior-framework-card .body {
+  flex: 1;
+}
+
+.melior-service-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-column-gap: 16px;
+  grid-row-gap: 16px;
+  width: 100%;
+  margin-top: 24px;
+}
+
+.melior-service-card-link {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+  transition: transform 0.2s ease;
+}
+
+.melior-service-card-link:hover {
+  transform: translateY(-2px);
+}
+
+.melior-device-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  grid-column-gap: 12px;
+  grid-row-gap: 12px;
+  margin-top: 16px;
+}
+
+.melior-device-card {
+  background-color: #ffffff0a;
+  border: 1px solid #fefff215;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 120px;
+}
+
+.melior-device-card.coming-soon {
+  opacity: 0.65;
+}
+
+.melior-chip {
+  display: inline-block;
+  background-color: #ffffff1a;
+  border-bottom-right-radius: 20px;
+  padding: 6px 12px;
+  font-size: 14px;
+  margin: 4px 4px 4px 0;
+}
+
+.melior-chip.selected {
+  background-color: var(--green);
+  color: var(--black);
+}
+
+.melior-chip-button {
+  cursor: pointer;
+  border: none;
+  font-family: inherit;
+  color: inherit;
+  transition: all 0.2s;
+}
+
+.melior-chip-button:hover {
+  background-color: #ffffff26;
+}
+
+.melior-chip-button.selected {
+  background-color: var(--green);
+  color: var(--black);
+}
+
+.melior-builder-wrap {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.melior-builder-progress {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.melior-builder-step-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: #ffffff33;
+}
+
+.melior-builder-step-dot.active,
+.melior-builder-step-dot.complete {
+  background-color: var(--green);
+}
+
+.melior-builder-panel {
+  background-color: #ffffff0a;
+  border: 1px solid #fefff215;
+  padding: 24px;
+  margin-bottom: 16px;
+}
+
+.melior-builder-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+
+.melior-builder-summary-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid #ffffff15;
+}
+
+.melior-builder-summary-row:last-child {
+  border-bottom: none;
+}
+
+.melior-builder-summary-label {
+  font-weight: 500;
+  opacity: 0.8;
+}
+
+.melior-list-check {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0;
+}
+
+.melior-list-check li {
+  padding: 8px 0 8px 28px;
+  position: relative;
+}
+
+.melior-list-check li:before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--green);
+  font-weight: 700;
+}
+
+.melior-package-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-column-gap: 16px;
+  grid-row-gap: 16px;
+  margin-top: 24px;
+}
+
+.melior-package-card {
+  background-color: #ffffff0a;
+  border: 2px solid #fefff203;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+}
+
+.melior-package-card ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  flex: 1;
+}
+
+.melior-package-card li {
+  padding: 6px 0 6px 20px;
+  position: relative;
+  font-size: 16px;
+}
+
+.melior-package-card li:before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  color: var(--green);
+}
+
+.melior-template-category {
+  margin-bottom: 32px;
+}
+
+.melior-template-item {
+  background-color: #ffffff0a;
+  border: 1px solid #fefff215;
+  padding: 16px;
+  margin-bottom: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.melior-template-item .body {
+  flex: 1;
+  min-width: 200px;
+}
+
+.melior-internal-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.melior-internal-links a {
+  color: var(--steel-blue);
+  text-decoration: underline;
+}
+
+.melior-hero-dual-cta {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+
+.melior-section-intro {
+  max-width: 720px;
+  margin: 0 auto 24px;
+  text-align: center;
+}
+
+.melior-category-heading {
+  margin-top: 32px;
+  margin-bottom: 8px;
+}
+
+.melior-badge {
+  display: inline-block;
+  font-size: 12px;
+  background-color: #ffffff1a;
+  padding: 4px 8px;
+  margin-left: 8px;
+}
+
+.melior-process-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.melior-process-step {
+  padding: 16px;
+  border: 1px solid #fefff215;
+  background-color: #ffffff08;
+}
+
+.melior-process-step .step-num {
+  color: var(--green);
+  font-weight: 700;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.melior-nav-solutions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 16px;
+}
+
+.melior-nav-solutions a {
+  color: var(--white);
+  text-decoration: none;
+  padding: 8px;
+  display: block;
+}
+
+.melior-nav-solutions a:hover {
+  background-color: #ffffff0a;
+}
+
+.melior-nav-four-col {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.melior-breadcrumb {
+  opacity: 0.8;
+  margin-bottom: 8px;
+}
+
+.melior-breadcrumb a {
+  color: var(--steel-blue);
+  text-decoration: underline;
+}
+
+@media screen and (max-width: 991px) {
+  .melior-nav-four-col {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+  .melior-template-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .melior-hero-dual-cta {
+    flex-direction: column;
+  }
+
+  .melior-builder-panel {
+    padding: 16px;
+  }
+}
+
+/* ============================================================
+   Home page service-page elements (ported from service hubs)
+   ============================================================ */
+
+/* ── Rich service cards (5 categories) ── */
+.mh-services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  width: 100%;
+  margin-top: 32px;
+}
+
+.mh-service-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+  padding: 28px 24px;
+  text-decoration: none;
+  color: inherit;
+  background-color: #ffffff0a;
+  background-image: radial-gradient(circle farthest-side at 100% 100%, #39b54a0f, #ffffff03), linear-gradient(27deg, #0000000d, #ffffff0d);
+  border: 2px solid #fefff203;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.mh-service-card:hover {
+  transform: translateY(-4px);
+  border-color: #39b54a4d;
+}
+
+.mh-service-card__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  background: #39b54a1a;
+}
+
+.mh-service-card__icon img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+.mh-service-card h4 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.mh-service-card__desc {
+  flex: 1;
+  margin: 0;
+  color: #fefff2b3;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.mh-service-card__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  color: var(--green);
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.mh-service-card__link svg {
+  transition: transform 0.25s ease;
+}
+
+.mh-service-card:hover .mh-service-card__link svg {
+  transform: translate(3px, -3px);
+}
+
+/* ── Interactive "What Makes Us Different" stepper ── */
+.mh-different {
+  text-align: center;
+}
+
+.mh-different__eyebrow {
+  display: inline-block;
+  color: var(--green);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.mh-different__intro {
+  max-width: 640px;
+  margin: 16px auto 0;
+  color: #fefff2cc;
+}
+
+.mh-stepper {
+  margin: 48px auto 0;
+  max-width: 920px;
+}
+
+.mh-stepper__track {
+  position: relative;
+  padding: 0 8px;
+}
+
+.mh-stepper__line {
+  position: absolute;
+  top: 27px;
+  left: 56px;
+  right: 56px;
+  height: 2px;
+  background: #fefff21f;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.mh-stepper__line-fill {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--green);
+  border-radius: 2px;
+  transition: width 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.mh-stepper__nodes {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.mh-stepper__node {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  text-align: center;
+  font-family: inherit;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.mh-stepper__dot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #14171500;
+  border: 2px solid #fefff21f;
+  transition: transform 0.3s ease, border-color 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.mh-stepper__num {
+  font-size: 18px;
+  font-weight: 600;
+  color: #fefff28c;
+  transition: color 0.3s ease;
+}
+
+.mh-stepper__node-label {
+  font-size: 15px;
+  font-weight: 600;
+  color: #fefff299;
+  transition: color 0.3s ease;
+}
+
+.mh-stepper__node.is-complete .mh-stepper__dot {
+  border-color: var(--green);
+  background: #39b54a29;
+}
+
+.mh-stepper__node.is-complete .mh-stepper__num {
+  color: var(--green);
+}
+
+.mh-stepper__node:hover .mh-stepper__dot,
+.mh-stepper__node:focus-visible .mh-stepper__dot {
+  border-color: var(--green);
+}
+
+.mh-stepper__node.is-active .mh-stepper__dot {
+  background: var(--green);
+  border-color: var(--green);
+  transform: scale(1.08);
+  box-shadow: 0 0 0 6px #39b54a2e;
+}
+
+.mh-stepper__node.is-active .mh-stepper__num {
+  color: var(--black);
+}
+
+.mh-stepper__node.is-active .mh-stepper__node-label {
+  color: var(--white);
+}
+
+.mh-stepper__node:focus-visible {
+  outline: none;
+}
+
+.mh-stepper__panel {
+  margin-top: 36px;
+  padding: 28px 32px;
+  border: 1px solid #fefff21f;
+  background: #ffffff0a;
+  text-align: center;
+  min-height: 132px;
+}
+
+.mh-stepper__pill {
+  display: inline-block;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: #39b54a29;
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.mh-stepper__title {
+  margin: 14px 0 8px;
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--white);
+}
+
+.mh-stepper__desc {
+  margin: 0 auto;
+  max-width: 560px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #fefff2d1;
+}
+
+.mh-quote {
+  max-width: 760px;
+  margin: 40px auto 0;
+  padding-left: 20px;
+  border-left: 3px solid var(--green);
+  text-align: left;
+}
+
+.mh-quote__eyebrow {
+  display: block;
+  font-style: italic;
+  color: #fefff2b3;
+  margin-bottom: 8px;
+}
+
+.mh-quote blockquote {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--white);
+}
+
+/* ── Case studies card grid (mirrors service-page layout) ── */
+.mh-cases__grid {
+  columns: 2;
+  column-gap: 24px;
+  margin-top: 32px;
+}
+
+.mh-case-card {
+  display: flex;
+  flex-direction: column;
+  break-inside: avoid;
+  margin-bottom: 24px;
+  text-decoration: none;
+  color: inherit;
+  background: #ffffff08;
+  border: 1px solid #fefff215;
+  overflow: hidden;
+  transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+.mh-case-card:hover {
+  border-color: var(--green);
+  transform: translateY(-4px);
+  box-shadow: 0 16px 48px rgba(57, 181, 74, 0.12);
+}
+
+.mh-case-card__media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+
+.mh-case-card--featured .mh-case-card__media {
+  aspect-ratio: 16 / 11;
+}
+
+/* Vary media heights so the masonry columns stagger nicely */
+.mh-case-card:nth-child(1) .mh-case-card__media {
+  aspect-ratio: 4 / 3;
+}
+
+.mh-case-card:nth-child(2) .mh-case-card__media {
+  aspect-ratio: 16 / 9;
+}
+
+.mh-case-card:nth-child(3) .mh-case-card__media {
+  aspect-ratio: 1 / 1;
+}
+
+.mh-case-card:nth-child(4) .mh-case-card__media {
+  aspect-ratio: 3 / 2;
+}
+
+.mh-case-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.mh-case-card:hover .mh-case-card__media img {
+  transform: scale(1.04);
+}
+
+.mh-case-card__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(14, 16, 15, 0.85) 0%, rgba(14, 16, 15, 0.1) 55%);
+  pointer-events: none;
+}
+
+.mh-case-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+  padding: 24px 28px 28px;
+}
+
+.mh-case-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.mh-case-card__tag {
+  display: inline-block;
+  padding: 5px 10px;
+  background: rgba(57, 181, 74, 0.15);
+  border: 1px solid rgba(57, 181, 74, 0.25);
+  color: var(--green);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.mh-case-card h4 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--white);
+}
+
+.mh-case-card__summary {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.mh-case-card__cta {
+  margin-top: 4px;
+  color: var(--steel-blue);
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.mh-case-card:hover .mh-case-card__cta {
+  color: var(--green);
+}
+
+/* ── FAQ accordion ── */
+.mh-faq__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr);
+  gap: 48px;
+  margin-top: 16px;
+  align-items: start;
+}
+
+.mh-faq__intro {
+  position: sticky;
+  top: 120px;
+}
+
+.mh-faq__intro p {
+  color: #fefff2b3;
+  margin-top: 12px;
+}
+
+.mh-faq__intro a {
+  color: var(--steel-blue);
+}
+
+.mh-faq-accordion {
+  display: flex;
+  flex-direction: column;
+}
+
+.mh-faq-item {
+  border-bottom: 1px solid #fefff21a;
+}
+
+.mh-faq-q {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  padding: 22px 4px;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--white);
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.mh-faq-icon {
+  position: relative;
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+}
+
+.mh-faq-icon::before,
+.mh-faq-icon::after {
+  content: "";
+  position: absolute;
+  background: var(--green);
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.mh-faq-icon::before {
+  top: 8px;
+  left: 0;
+  width: 18px;
+  height: 2px;
+}
+
+.mh-faq-icon::after {
+  top: 0;
+  left: 8px;
+  width: 2px;
+  height: 18px;
+}
+
+.mh-faq-q[aria-expanded="true"] .mh-faq-icon::after {
+  transform: scaleY(0);
+  opacity: 0;
+}
+
+.mh-faq-a {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease;
+}
+
+.mh-faq-a p {
+  margin: 0;
+  padding: 0 4px 22px;
+  color: #fefff2b8;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+@media screen and (max-width: 767px) {
+  .mh-stepper__line {
+    display: none;
+  }
+
+  .mh-stepper__nodes {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .mh-stepper__node {
+    flex-direction: row;
+    gap: 14px;
+    justify-content: flex-start;
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #fefff21f;
+  }
+
+  .mh-stepper__node.is-active {
+    border-color: var(--green);
+    background: #39b54a14;
+  }
+
+  .mh-stepper__dot {
+    width: 44px;
+    height: 44px;
+    flex: 0 0 auto;
+  }
+
+  .mh-stepper__node.is-active .mh-stepper__dot {
+    box-shadow: none;
+    transform: none;
+  }
+
+  .mh-stepper__panel {
+    padding: 22px 20px;
+    text-align: left;
+  }
+
+  .mh-stepper__desc {
+    margin: 0;
+  }
+
+  .mh-cases__grid {
+    columns: 1;
+  }
+
+  .mh-faq__grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .mh-faq__intro {
+    position: static;
+  }
+}
+
+/* Keep the hero subcopy within the bounds of the hero background image
+   so the text sits on the image instead of spilling past its edges. */
+.section.gr1 .text3dwrap .body.medium.center {
+  max-width: 640px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ============================================================
+   Full-width navigation bar with dark glassmorphism on scroll
+   ============================================================ */
+
+/* Span the full page width, flush to the top edge. */
+.nav-bar-section {
+  margin-top: 0;
+  padding-left: 0;
+  padding-right: 0;
+  width: 100%;
+}
+
+/* The inner bar fills the width; transparent by default, with a
+   smooth transition into the glassmorphism state on scroll. */
+.nav-bar-section .container.relative.hasbgcolour {
+  max-width: none;
+  width: 100%;
+  border-radius: 0;
+  padding: 1rem 5%;
+  background-color: transparent;
+  border-bottom: 1px solid transparent;
+  transition: background-color 0.3s ease, backdrop-filter 0.3s ease,
+    border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Dark glassmorphism once the page is scrolled. */
+.nav-bar-section.scrolled .container.relative.hasbgcolour {
+  background-color: rgba(18, 18, 18, 0.55);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+          backdrop-filter: blur(16px) saturate(140%);
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+}
+
+/* Webflow base utilities the navbar markup relies on. The index page gets
+   these from webflow.css, but the service pages load the dotlogics stack
+   instead, so we re-declare them scoped to the nav to keep it identical
+   everywhere (and to avoid affecting the rest of those pages). */
+.nav-bar-section .w-inline-block {
+  max-width: 100%;
+  display: inline-block;
+}
+
+.nav-bar-section .w-container {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.nav-bar-section .w-container:before,
+.nav-bar-section .w-container:after {
+  content: " ";
+  display: table;
+  grid-column-start: 1;
+  grid-row-start: 1;
+  grid-column-end: 2;
+  grid-row-end: 2;
+}
+
+.nav-bar-section .w-container:after {
+  clear: both;
+}
+
+.nav-bar-section a {
+  text-decoration: none;
+}
+
+.nav-bar-section img {
+  display: inline-block;
+  vertical-align: middle;
+  max-width: 100%;
+}
+
+/* On the dotlogics service pages, Bootstrap's .container and a wider brand
+   font fight the Webflow nav layout (content overflows, the CTA wraps to two
+   lines and gets clipped). Re-assert the bar as a single full-width flex row,
+   scoped to the nav so the rest of those pages are untouched. These rules are
+   no-ops on the Webflow pages, keeping every navbar identical. */
+.nav-bar-section .container.relative.hasbgcolour {
+  box-sizing: border-box;
+  display: block;
+}
+
+.nav-bar-section .nnavbarwrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  width: 100%;
+  gap: 16px;
+}
+
+.nav-bar-section .nlinkswrap {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.nav-bar-section .nctawrap {
+  flex: 0 0 auto;
+}
+
+.nav-bar-section .buttom-custom-wrap {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.nav-bar-section .button-left,
+.nav-bar-section .button-left .body {
+  white-space: nowrap;
+}
+
+/* The service pages (wrapped in .microsite-wrapper) keep the navbar in the
+   normal document flow so it scrolls away instead of staying fixed. The
+   Webflow pages (index/about/etc.) are unaffected and stay sticky. */
+.microsite-wrapper .nav-bar-section {
+  position: relative;
+  inset: auto;
+}
+
+/* ============================================================
+   Services mega-menu (hover dropdown on the Capabilities link)
+   ============================================================ */
+
+.melior-nav-dropdown {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.melior-megamenu__trigger-inner {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.melior-megamenu__chev {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.25s ease;
+}
+
+.melior-nav-dropdown.is-open .melior-megamenu__chev {
+  transform: rotate(180deg);
+}
+
+/* The panel itself. It is moved to <body> by JS so that the scrolled
+   nav's backdrop-filter does not break its fixed positioning. */
+.melior-megamenu {
+  position: fixed;
+  top: 80px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-8px);
+  width: min(860px, 94vw);
+  max-height: calc(100vh - 110px);
+  overflow-y: auto;
+  padding: 28px;
+  border-radius: 16px;
+  background-color: rgba(16, 16, 16, 0.82);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+          backdrop-filter: blur(22px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s;
+  z-index: 200;
+}
+
+.melior-megamenu.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+
+.melior-megamenu__inner {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 32px;
+}
+
+.melior-megamenu__intro {
+  padding-right: 28px;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.melior-megamenu__eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--green);
+  margin-bottom: 12px;
+}
+
+.melior-megamenu__lead {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 14px;
+  line-height: 1.55;
+  margin: 0 0 18px;
+}
+
+.melior-megamenu__more {
+  color: var(--green);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.melior-megamenu__more:hover {
+  text-decoration: underline;
+}
+
+.melior-megamenu__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4px;
+}
+
+.melior-megamenu__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px;
+  border-radius: 10px;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+
+.melior-megamenu__item:hover {
+  background-color: rgba(57, 181, 74, 0.12);
+}
+
+.melior-megamenu__icon {
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  margin-top: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9px;
+}
+
+.melior-megamenu__icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.melior-megamenu__icon--sw {
+  background-color: rgba(57, 181, 74, 0.16);
+  color: #5fd672;
+}
+
+.melior-megamenu__icon--ai {
+  background-color: rgba(34, 193, 195, 0.16);
+  color: #4fd6d8;
+}
+
+.melior-megamenu__icon--con {
+  background-color: rgba(245, 166, 35, 0.16);
+  color: #f6b54e;
+}
+
+.melior-megamenu__icon--home {
+  background-color: rgba(123, 97, 255, 0.16);
+  color: #9a86ff;
+}
+
+.melior-megamenu__icon--fleet {
+  background-color: rgba(59, 130, 246, 0.16);
+  color: #6aa6ff;
+}
+
+.melior-megamenu__icon--proc {
+  background-color: rgba(236, 72, 153, 0.16);
+  color: #f472b6;
+}
+
+.melior-megamenu__icon--asset {
+  background-color: rgba(20, 184, 166, 0.16);
+  color: #2dd4bf;
+}
+
+.melior-megamenu__item-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.melior-megamenu__title {
+  color: var(--white);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.melior-megamenu__desc {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+
+@media screen and (max-width: 900px) {
+  .melior-megamenu__inner {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .melior-megamenu__intro {
+    padding-right: 0;
+    border-right: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding-bottom: 16px;
+  }
+}
+
+/* Hamburger icon for pages without Webflow's lottie animation (service pages) */
+.melior-burger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #0a0a0a;
+}
+
+.melior-burger svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* Mobile menu fallback shown when the shared script toggles it open
+   (only active on pages flagged with .melior-native-nav). */
+.melior-native-nav .nav-bar-section.melior-mobile-open .nav-menu-bg {
+  display: flex;
+  opacity: 1;
+}
+
+.melior-native-nav .nav-menu-bg {
+  max-width: 90vw;
+}
+
+/* Contact page: clear the fixed navbar now that the hero is removed */
+.contact-page-cta .section {
+  padding-top: 140px;
+}
+@media screen and (max-width: 767px) {
+  .contact-page-cta .section {
+    padding-top: 120px;
+  }
+}
+
+/* ── Landing page footer (ported from service pages) ── */
+.melior-footer {
+  background: #141614;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 64px 0 28px;
+  color: rgba(255, 255, 255, 0.72);
+}
+.melior-footer .container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+.melior-footer .footer-nav-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 40px 56px;
+}
+.melior-footer .footer-left {
+  flex: 1 1 300px;
+  max-width: 420px;
+}
+.melior-footer .logo-footer {
+  display: block;
+  margin-bottom: 18px;
+}
+.melior-footer .footer-logo {
+  height: 34px;
+  width: auto;
+  display: block;
+}
+.melior-footer .footer-left p {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 15px;
+  line-height: 1.6;
+  margin: 0 0 20px;
+}
+.melior-footer .footer-social a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+.melior-footer .footer-social svg {
+  flex: 0 0 auto;
+}
+.melior-footer .footer-social a:hover {
+  color: #37d67a;
+}
+.melior-footer .footer-links {
+  display: flex;
+  flex-flow: row wrap;
+  flex: 2 1 auto;
+  justify-content: flex-end;
+  gap: 32px 56px;
+}
+.melior-footer .nav-column {
+  min-width: 150px;
+}
+.melior-footer .nav-column h4 {
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0 0 16px;
+}
+.melior-footer .nav-column ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.melior-footer .nav-column li {
+  margin-bottom: 10px;
+}
+.melior-footer .nav-column .nav-link {
+  color: rgba(255, 255, 255, 0.66);
+  text-decoration: none;
+  font-size: 15px;
+  line-height: 1.5;
+  transition: color 0.2s ease;
+}
+.melior-footer .nav-column .nav-link:hover {
+  color: #ffffff;
+}
+.melior-footer .footer-address {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 14px 0 0;
+}
+.melior-footer .footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+.melior-footer .footer-bottom p {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 14px;
+  margin: 0;
+}
+.melior-footer .contact-link {
+  color: #ffffff;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.melior-footer .contact-link:hover {
+  color: #37d67a;
+}
+@media screen and (max-width: 767px) {
+  .melior-footer {
+    padding: 48px 0 24px;
+  }
+  .melior-footer .footer-nav-wrapper {
+    gap: 32px;
+  }
+  .melior-footer .footer-links {
+    justify-content: flex-start;
+    gap: 28px 40px;
+  }
+}
+
+/* ───────────────────────────────────────────────
+   Projects page: dark showcase grid + service filter.
+   Mirrors the service-page case-study cards but scoped to
+   .melior-projects so it never touches the service-page theme.
+   ─────────────────────────────────────────────── */
+.melior-projects {
+  background: #0e100f;
+  border-radius: 28px;
+  padding: 48px;
+  margin-top: 8px;
+}
+
+.melior-projects__filter-label {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #46c95a;
+  margin: 0 0 16px;
+}
+
+.melior-projects__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 44px;
+}
+
+.melior-projects__pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(254, 255, 242, 0.16);
+  background: rgba(254, 255, 242, 0.04);
+  color: rgba(254, 255, 242, 0.82);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.18s ease, background 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+
+.melior-projects__pill:hover {
+  border-color: rgba(57, 181, 74, 0.6);
+  color: #fefff2;
+  transform: translateY(-1px);
+}
+
+.melior-projects__pill.is-active {
+  background: #39b54a;
+  border-color: #39b54a;
+  color: #0e100f;
+}
+
+.melior-projects__grid {
+  columns: 3;
+  column-gap: 24px;
+}
+
+.melior-projects__card {
+  display: flex;
+  flex-direction: column;
+  break-inside: avoid;
+  margin-bottom: 24px;
+  text-decoration: none;
+  color: inherit;
+  border: 1px solid rgba(254, 255, 242, 0.12);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.03);
+  overflow: hidden;
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.melior-projects__card:hover {
+  border-color: #39b54a;
+  transform: translateY(-4px);
+  box-shadow: 0 16px 48px rgba(57, 181, 74, 0.12);
+}
+
+.melior-projects__media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Stagger media heights so the masonry columns feel organic. */
+.melior-projects__card:nth-child(3n + 1) .melior-projects__media { aspect-ratio: 4 / 3; }
+.melior-projects__card:nth-child(3n + 2) .melior-projects__media { aspect-ratio: 16 / 9; }
+.melior-projects__card:nth-child(3n + 3) .melior-projects__media { aspect-ratio: 1 / 1; }
+
+.melior-projects__media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(14, 16, 15, 0.55), rgba(14, 16, 15, 0));
+}
+
+.melior-projects__media svg {
+  position: relative;
+  z-index: 1;
+  width: 54px;
+  height: 54px;
+  color: rgba(254, 255, 242, 0.92);
+}
+
+.melior-projects__media--sw { background: linear-gradient(135deg, #1e3a5f, #0e100f); }
+.melior-projects__media--ai { background: linear-gradient(135deg, #3b1f4e, #0e100f); }
+.melior-projects__media--con { background: linear-gradient(135deg, #134e4a, #0e100f); }
+.melior-projects__media--home { background: linear-gradient(135deg, #14401f, #0e100f); }
+.melior-projects__media--fleet { background: linear-gradient(135deg, #1d3b66, #0e100f); }
+.melior-projects__media--proc { background: linear-gradient(135deg, #4e1f3a, #0e100f); }
+.melior-projects__media--asset { background: linear-gradient(135deg, #134b46, #0e100f); }
+
+.melior-projects__body {
+  padding: 22px 24px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.melior-projects__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.melior-projects__tag {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(57, 181, 74, 0.15);
+  color: #46c95a;
+  border: 1px solid rgba(57, 181, 74, 0.25);
+}
+
+.melior-projects__card h3 {
+  margin: 4px 0 0;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #fefff2;
+}
+
+.melior-projects__summary {
+  margin: 0;
+  color: rgba(254, 255, 242, 0.7);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.melior-projects__cta {
+  margin-top: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #8fb3d9;
+  transition: color 0.18s ease;
+}
+
+.melior-projects__card:hover .melior-projects__cta {
+  color: #46c95a;
+}
+
+.melior-projects__empty {
+  display: none;
+  margin: 8px 0 0;
+  color: rgba(254, 255, 242, 0.7);
+  font-size: 15px;
+}
+
+@media screen and (max-width: 991px) {
+  .melior-projects {
+    padding: 32px;
+  }
+
+  .melior-projects__grid {
+    columns: 2;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .melior-projects {
+    padding: 22px;
+    border-radius: 20px;
+  }
+
+  .melior-projects__grid {
+    columns: 1;
+  }
+}
+
+/* Blog / Resources variant: same card styling, but equal-height/width
+   cards in a regular grid instead of the staggered masonry columns. */
+.melior-projects__grid--regular {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  columns: auto;
+  gap: 8px;
+}
+
+.melior-projects__grid--regular .melior-projects__card {
+  margin-bottom: 0;
+  height: 100%;
+}
+
+.melior-projects__grid--regular .melior-projects__card .melior-projects__media {
+  aspect-ratio: 16 / 9;
+}
+
+.melior-projects__grid--regular .melior-projects__body {
+  flex: 1 1 auto;
+}
+
+.melior-projects__grid--regular .melior-projects__cta {
+  margin-top: auto;
+}
+
+.melior-projects__date {
+  margin-left: auto;
+  align-self: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(254, 255, 242, 0.5);
+}
+
+@media screen and (max-width: 991px) {
+  .melior-projects__grid--regular {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .melior-projects__grid--regular {
+    grid-template-columns: 1fr;
+  }
+}
